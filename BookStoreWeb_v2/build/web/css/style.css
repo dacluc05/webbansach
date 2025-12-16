@@ -1,0 +1,312 @@
+/* style.css - BetaBook
+   - Thiết kế hiện đại, tông cam chủ đạo.
+   - Sử dụng cùng với Bootstrap 5.
+*/
+
+/* ---------- base, font ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root{
+  --brand-1: #ff8a00;    /* cam chính */
+  --brand-2: #ffb84d;    /* cam nhạt */
+  --muted: #6c757d;
+  --card-radius: 14px;
+  --shadow-sm: 0 2px 8px rgba(16,24,40,0.06);
+  --shadow-md: 0 8px 20px rgba(16,24,40,0.08);
+}
+
+* { box-sizing: border-box; }
+html,body {
+  height:100%;
+  font-family: 'Inter', system-ui, -apple-system, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color: #222;
+  background: #fafafa;
+  margin:0;
+  padding:0;
+}
+
+/* ---------- container tweaks ---------- */
+.container { max-width: 1140px; }
+
+/* ---------- navbar ---------- */
+.main-navbar, .navbar {
+  background: linear-gradient(90deg,var(--brand-1),var(--brand-2));
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar .navbar-brand {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  color:#fff !important;
+  font-size:1.05rem;
+}
+
+.category-btn {
+  border-radius: 10px;
+  padding: 0.45rem 0.9rem;
+  font-weight:600;
+  color:#333;
+}
+
+.search-bar {
+  max-width: 540px;
+  min-width: 220px;
+  align-items:center;
+}
+.search-input {
+  border: none;
+  padding: .55rem .9rem;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  box-shadow: none;
+}
+.search-bar .btn {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+/* right-menu items */
+.navbar .nav-link {
+  color: #fff !important;
+  font-weight:600;
+  padding: .5rem .7rem;
+}
+
+/* reduce icon size */
+.category-btn i, .navbar .fa-shopping-cart, .navbar .fa-list {
+  font-size: 0.95rem;
+}
+
+/* ---------- hero / carousel ---------- */
+.hero-img { height: 420px; object-fit: cover; filter: saturate(1.02) contrast(0.98); border-radius: 6px; }
+.carousel-caption {
+  top: 40%;
+  transform: translateY(-20%);
+}
+.carousel-caption h1 {
+  font-weight:800;
+  text-shadow: 0 6px 20px rgba(0,0,0,0.45);
+}
+.carousel-caption p { opacity:0.95 }
+
+/* ---------- card book ---------- */
+.book-card { border-radius: var(--card-radius); overflow: hidden; }
+.book-card .card-img-top {
+  height: 260px;
+  object-fit: cover; /* giữ tỉ lệ, tránh ảnh vỡ */
+  background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+}
+.book-card .card-body { padding: 1rem; }
+.book-card .card-title a { color: #222; text-decoration: none; }
+.book-card .card-title a:hover { color: var(--brand-1); text-decoration: none; }
+
+/* small screens: giảm hình */
+@media (max-width:767px){
+  .book-card .card-img-top { height: 200px; }
+  .carousel-caption { top: 50%; }
+}
+
+/* ---------- featured heading ---------- */
+.text-warning { color: #ff8a00 !important; }
+
+/* ---------- buttons ---------- */
+.btn-warning {
+  background: linear-gradient(180deg,var(--brand-1),#ff7a00);
+  border: none;
+  box-shadow: var(--shadow-sm);
+}
+.btn-outline-success {
+  border-radius: 10px;
+}
+
+/* ---------- slogan / quote block ---------- */
+.slogan-block {
+  background: #fff;
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- category list page ---------- */
+.back-btn {
+  display:inline-block;
+  margin:14px 0;
+  color: var(--brand-1);
+  text-decoration:none;
+  font-weight:600;
+}
+.list-group .list-group-item { border-radius:8px; margin-bottom:6px; cursor:pointer; }
+.list-group .list-group-item a { color: #222; }
+
+/* ---------- search / results ---------- */
+.card.shadow-sm { border-radius:12px; }
+
+/* ---------- product detail ---------- */
+.book-detail-img {
+  max-width: 100%;
+  width:100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+}
+.book-detail {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- cart table ---------- */
+.table th, .table td { vertical-align: middle; }
+.table img { object-fit: cover; border-radius:6px; }
+
+/* checkout / qr */
+.qr-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.qr-box img { max-width: 320px; width: 60%; height: auto; display:block; margin: 0 auto; }
+
+/* ---------- admin ---------- */
+.admin-nav { background:#292b2f; color:#fff; padding: 10px 14px; border-radius:6px; }
+.admin-table { background: #fff; border-radius:10px; padding: 18px; box-shadow: var(--shadow-sm); }
+.admin-form .form-control { border-radius:8px; }
+
+/* messages */
+.alert { border-radius:10px; }
+
+/* hover helpers */
+.hover-text-warning:hover { color: var(--brand-1) !important; }
+
+/* small visual polish */
+footer { background: linear-gradient(90deg,var(--brand-1),var(--brand-2)); color:#fff; padding:32px 0; margin-top:32px; }
+footer a { color: #fff; opacity:0.95; }
+
+/* fix chữ bị sai font (nếu xảy ra) */
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* utility */
+.text-muted { color: var(--muted) !important; }
+
+/* 🌟 Inspiration Section */
+.inspiration-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 60px 30px;
+  box-shadow: var(--shadow-md);
+}
+
+.inspiration-section h2 {
+  color: var(--brand-1);
+  font-weight: 800;
+  margin-bottom: 2.5rem;
+}
+
+.inspiration-section .card {
+  border-radius: var(--card-radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  padding-top: 20px;
+}
+
+.inspiration-section .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.inspiration-section img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--brand-1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.inspiration-section blockquote {
+  font-size: 0.96rem;
+  color: #444;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.inspiration-section .blockquote-footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* 🌟 About BetaBook Section */
+.about-betabook {
+  background: linear-gradient(180deg, #fff, #fffaf5);
+  padding: 100px 0;
+}
+
+.about-betabook .about-images {
+  position: relative;
+}
+
+.about-betabook .about-images .main-img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.about-betabook .about-images .overlay-img {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 50%;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  border: 4px solid #fff;
+}
+
+.about-betabook .about-content {
+  padding-left: 20px;
+}
+
+.about-betabook h2 {
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about-betabook h2 span {
+  color: #ff7a00;
+}
+
+.about-betabook p {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+
+.about-betabook .btn-brand {
+  background-color: #ff7a00;
+  color: #fff;
+  padding: 0.75rem 1.6rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.about-betabook .btn-brand:hover {
+  background-color: #ff9933;
+  transform: translateY(-3px);
+}

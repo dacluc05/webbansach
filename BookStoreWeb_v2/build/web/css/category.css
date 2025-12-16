@@ -1,0 +1,66 @@
+body {
+  background-color: #f9fafc;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* 🔙 Nút quay lại */
+.back-btn {
+  margin-top: 20px;
+  display: inline-block;
+  background-color: #f39c12;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s;
+  text-decoration: none;
+}
+.back-btn:hover {
+  background-color: #e67e22;
+  color: white;
+}
+
+/* 🧩 Sidebar */
+.list-group-item a {
+  display: block;
+  transition: 0.3s;
+}
+.list-group-item a:hover {
+  color: #f39c12;
+  font-weight: 600;
+  transform: translateX(4px);
+}
+
+/* 📚 Book card */
+.book-card img {
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+}
+.book-card {
+  transition: all 0.3s ease;
+  border: none;
+}
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer */
+footer {
+  background-color: orange;
+  color: white;
+  padding: 25px 0;
+  margin-top: 60px;
+}
+
+@media (max-width: 768px) {
+  .book-card img {
+    height: 220px;
+  }
+  .back-btn {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+}

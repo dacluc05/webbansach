@@ -1,0 +1,36 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.cart-container {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-top: 40px;
+}
+
+.book-img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.total-section {
+    background-color: #fff8e1;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.btn-orange {
+    background-color: orange;
+    color: white;
+    font-weight: 600;
+}
+
+.btn-orange:hover {
+    background-color: darkorange;
+    color: white;
+}
+
